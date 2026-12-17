@@ -1,0 +1,118 @@
+{
+  "photos": [
+    {
+      "src": "/training/photos/IMG_3975.converted.jpg",
+      "alt": "Brow Crush training photo 1"
+    },
+    {
+      "src": "/training/photos/IMG_6459.converted.jpg",
+      "alt": "Brow Crush training photo 2"
+    },
+    {
+      "src": "/training/photos/IMG_6522.converted.jpg",
+      "alt": "Brow Crush training photo 3"
+    },
+    {
+      "src": "/training/photos/IMG_6685.converted.jpg",
+      "alt": "Brow Crush training photo 4"
+    },
+    {
+      "src": "/training/photos/IMG_6694.converted.jpg",
+      "alt": "Brow Crush training photo 5"
+    },
+    {
+      "src": "/training/photos/IMG_6701.converted.jpg",
+      "alt": "Brow Crush training photo 6"
+    },
+    {
+      "src": "/training/photos/IMG_6706.converted.jpg",
+      "alt": "Brow Crush training photo 7"
+    },
+    {
+      "src": "/training/photos/IMG_7775.jpg",
+      "alt": "Brow Crush training photo 8"
+    },
+    {
+      "src": "/training/photos/IMG_7776.jpg",
+      "alt": "Brow Crush training photo 9"
+    },
+    {
+      "src": "/training/photos/IMG_7779.jpg",
+      "alt": "Brow Crush training photo 10"
+    },
+    {
+      "src": "/training/photos/IMG_8844.converted.jpg",
+      "alt": "Brow Crush training photo 11"
+    },
+    {
+      "src": "/training/photos/IMG_8845.converted.jpg",
+      "alt": "Brow Crush training photo 12"
+    },
+    {
+      "src": "/training/photos/IMG_8846.converted.jpg",
+      "alt": "Brow Crush training photo 13"
+    },
+    {
+      "src": "/training/photos/IMG_8847.converted.jpg",
+      "alt": "Brow Crush training photo 14"
+    },
+    {
+      "src": "/training/photos/IMG_8848.converted.jpg",
+      "alt": "Brow Crush training photo 15"
+    },
+    {
+      "src": "/training/photos/IMG_8849.converted.jpg",
+      "alt": "Brow Crush training photo 16"
+    },
+    {
+      "src": "/training/photos/IMG_8850.JPG",
+      "alt": "Brow Crush training photo 17"
+    },
+    {
+      "src": "/training/photos/IMG_8851.JPG",
+      "alt": "Brow Crush training photo 18"
+    },
+    {
+      "src": "/training/photos/IMG_8852.converted.jpg",
+      "alt": "Brow Crush training photo 19"
+    },
+    {
+      "src": "/training/photos/IMG_8853.converted.jpg",
+      "alt": "Brow Crush training photo 20"
+    },
+    {
+      "src": "/training/photos/IMG_8854.converted.jpg",
+      "alt": "Brow Crush training photo 21"
+    },
+    {
+      "src": "/training/photos/IMG_8855.converted.jpg",
+      "alt": "Brow Crush training photo 22"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Training video 1",
+      "src": "",
+      "poster": "",
+      "captions": ""
+    },
+    {
+      "title": "Training video 2",
+      "src": "",
+      "poster": "",
+      "captions": ""
+    },
+    {
+      "title": "Training video 3",
+      "src": "",
+      "poster": "",
+      "captions": ""
+    },
+    {
+      "title": "Training video 4",
+      "src": "",
+      "poster": "",
+      "captions": ""
+    }
+  ]
+}
