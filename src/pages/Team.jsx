@@ -4,7 +4,7 @@ import { Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 const teamMembers = [
   {
-    name: 'Pravallika',
+    name: 'Pravallika Dudhi',
     role: 'Founder & Lead PMU Artist',
     image: '/about_page/team1.png',
     bio: 'Internationally certified PMU artist with a keen eye for detail and a deep understanding of individual features. Award winner for Best PMU Artist Brows & Lips 2024.',

@@ -396,12 +396,12 @@ const serviceCategories = [
 
 const treatments = [
   {
-    before: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&h=400&fit=crop',
-    after: 'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=400&fit=crop',
+    before: '/before_after/after_1.2.JPEG',
+    after: '/before_after/before_1.1.JPEG',
   },
   {
-    before: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=600&h=400&fit=crop',
-    after: 'https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&h=400&fit=crop',
+    before: '/before_after/after_2.2.JPEG',
+    after: '/before_after/before_2.1.JPEG',
   }
 ];
 
@@ -632,7 +632,7 @@ export default function Services() {
                 <Star className="w-6 h-6" />
                 Price Tiers
               </h4>
-              <div className="grid md:grid-cols-2 gap-6">
+              <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
                   <h5 className="text-xl font-bold text-[#d4a547] mb-2">PRO Tier</h5>
                   <p className="text-white/90">
@@ -643,6 +643,12 @@ export default function Services() {
                   <h5 className="text-xl font-bold text-[#d4a547] mb-2">LUX Tier</h5>
                   <p className="text-white/90">
                     Performed by our founder/senior expert. Best for complex cases or premium, customized results.
+                  </p>
+                </div>
+                <div className="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                  <h5 className="text-xl font-bold text-[#d4a547] mb-2">Price on Request</h5>
+                  <p className="text-white/90">
+                    Custom pricing available for unique or extensive treatments.
                   </p>
                 </div>
               </div>

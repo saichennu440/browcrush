@@ -1,542 +1,349 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { motion } from 'framer-motion';
-import { Check, ArrowRight, Sparkles, Gift, Clock, Star, Award, Heart, Zap, Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowDown, ArrowUpRight, Award, Check, Clock, Crown, Eye,
+  Feather, Gem, Gift, Heart, Layers, Palette, ScanLine, Shield, Sparkles, Zap,
+} from 'lucide-react';
 import FAQSection from '@/components/home/FAQSection';
 
 const pmuServices = [
-  { 
-    name: 'Microblading', 
-    lasts: '18-24 months', 
-    oneSession: { pro: 14999, lux: 17999 }, 
-    twoSessions: { pro: 24999, lux: 28999 },
-    description: 'Hair-stroke technique for natural brows',
-    icon: '✨'
+  {
+    name: 'Microblading', icon: Feather, lasts: '18–24 months',
+    description: 'Fine hair strokes for natural-looking brows.',
+    oneSession: { pro: 17999, lux: 21999 },
+    twoSessions: { pro: 29999, lux: 34999 },
   },
-  { 
-    name: 'Ombre Brows', 
-    lasts: '30-36 months', 
-    oneSession: { pro: 14999, lux: 17999 }, 
-    twoSessions: { pro: 24999, lux: 28999 },
-    description: 'Soft, powdery effect for defined look',
-    icon: '🌟'
+  {
+    name: 'Ombre Brows', icon: Palette, lasts: '30–36 months',
+    description: 'Soft shading for a powder-finish brow.',
+    oneSession: { pro: 17999, lux: 21999 },
+    twoSessions: { pro: 29999, lux: 34999 },
   },
-  { 
-    name: 'Combination Brows', 
-    lasts: '30-36 months', 
-    oneSession: { pro: 19999, lux: 22999 }, 
-    twoSessions: { pro: 34999, lux: 38999 },
-    description: 'Blend of strokes and shading',
-    icon: '💫'
+  {
+    name: 'Combination Brows', icon: Layers, lasts: '30–36 months',
+    description: 'Hair strokes and shading in one brow design.',
+    oneSession: { pro: 23999, lux: 27999 },
+    twoSessions: { pro: 41999, lux: 45999 },
   },
-  { 
-    name: 'Nano Brows', 
-    lasts: '24-30 months', 
-    oneSession: { lux: 24999 }, 
-    twoSessions: { lux: 40999 },
-    description: 'Ultra-fine machine strokes',
-    icon: '⭐'
+  {
+    name: 'Nano Brows', icon: ScanLine, lasts: '24–30 months',
+    description: 'Ultra-fine hair strokes created with a machine.',
+    oneSession: { lux: 29999 },
+    twoSessions: { lux: 49999 },
   },
-  { 
-    name: 'Lip Neutralization', 
-    lasts: '36-48 months', 
-    oneSession: { pro: 19999, lux: 22999 }, 
-    twoSessions: { pro: 34999, lux: 38999 },
-    description: 'Corrects dark or uneven lip tones',
-    icon: '💋'
+  {
+    name: 'Lip Neutralization', icon: Palette, lasts: '36–48 months',
+    description: 'Colour correction for dark or uneven lip tones.',
+    oneSession: { pro: 23999, lux: 27999 },
+    twoSessions: { pro: 41999, lux: 46999 },
   },
-  { 
-    name: 'Lip Blush', 
-    lasts: '36-48 months', 
-    oneSession: { pro: 19999, lux: 22999 }, 
-    twoSessions: { pro: 34999, lux: 38999 },
-    description: 'Soft wash of color for fuller lips',
-    icon: '💕'
+  {
+    name: 'Lip Blush', icon: Heart, lasts: '36–48 months',
+    description: 'A soft wash of colour for the lips.',
+    oneSession: { pro: 23999, lux: 27999 },
+    twoSessions: { pro: 41999, lux: 46999 },
   },
-  { 
-    name: 'Eye Liner', 
-    lasts: '30-36 months', 
-    oneSession: { pro: 14999, lux: 17999 }, 
-    twoSessions: { pro: 24999, lux: 28999 },
-    description: 'Long-lasting definition for lash lines',
-    icon: '👁️'
+  {
+    name: 'Eye Liner', icon: Eye, lasts: '30–36 months',
+    description: 'Long-lasting definition along the lash line.',
+    onRequest: true,
   },
-  { 
-    name: 'Cheek Blush PMU', 
-    lasts: '12-24 months', 
-    oneSession: { custom: true }, 
-    twoSessions: { custom: true },
-    description: 'Natural, youthful glow',
-    icon: '🌸'
+  {
+    name: 'Cheek Blush PMU', icon: Sparkles, lasts: '12–24 months',
+    description: 'A soft flush of colour for the cheeks.',
+    onRequest: true,
   },
 ];
 
 const packages = [
   {
-    name: 'Event Ready Glam Pack',
-    price: 13999,
-    originalPrice: 18000,
+    name: 'Event Ready Glam Pack', price: 13999, originalPrice: 18000, icon: Gift,
     features: ['Hydrafacial (instant glow)', 'Lash Extensions', 'Nail Extensions'],
-    description: 'Perfect for special occasions',
-    color: 'from-pink-500 to-rose-500',
-    icon: '🎉'
+    description: 'For special occasions.',
   },
   {
-    name: 'Glow Goddess Membership',
-    price: 18449,
-    originalPrice: 24000,
+    name: 'Glow Goddess Membership', price: 18449, originalPrice: 24000, icon: Crown,
     features: ['Hydrafacial', 'Brow Lamination & Tint', 'Lash Extensions (Classic) / Lash Lift', 'Nail Extensions refill'],
-    popular: true,
-    description: 'Most popular monthly package',
-    color: 'from-purple-500 to-indigo-500',
-    icon: '👑'
+    description: 'A monthly maintenance package.',
   },
   {
-    name: 'Full Face Glow Combo',
-    price: 38399,
-    originalPrice: 48000,
+    name: 'Full Face Glow Combo', price: 38399, originalPrice: 48000, icon: Sparkles,
     features: ['Combination Brows (1 Session)', 'Lip Blush / Neutralization (1 Session)', 'Hydrafacial'],
-    description: 'Complete facial transformation',
-    color: 'from-amber-500 to-orange-500',
-    icon: '✨'
+    description: 'Brows, lips and a facial in one package.',
   },
   {
-    name: 'Luxury PMU Transformation',
-    price: 42799,
-    originalPrice: 55000,
+    name: 'Luxury PMU Transformation', price: 42799, originalPrice: 55000, icon: Gem,
     features: ['Combination Brows (1 Session)', 'Lip Neutralization/ Blush (1 Session)', 'Lash Extensions (premium set)', 'Hydrafacial'],
-    description: 'Ultimate luxury experience',
-    color: 'from-emerald-500 to-teal-500',
-    icon: '💎'
+    description: 'A PMU package with premium lashes.',
   },
 ];
 
-const whyChooseUs = [
-  { icon: Award, title: 'Expert Artists', desc: 'Certified & trained professionals' },
-  { icon: Shield, title: 'Safe & Hygienic', desc: 'Sterilized equipment & procedures' },
-  { icon: Heart, title: 'Client Satisfaction', desc: '1000+ happy clients' },
-  { icon: Zap, title: 'Quick Results', desc: 'Immediate visible transformation' },
+const benefits = [
+  { icon: Award, title: 'Expert artists', description: 'Certified and trained professionals' },
+  { icon: Shield, title: 'Safe and hygienic', description: 'Sterilized equipment and procedures' },
+  { icon: Heart, title: 'Client satisfaction', description: '1000+ happy clients' },
+  { icon: Zap, title: 'Quick results', description: 'Immediate visible transformation' },
 ];
 
-export default function Pricing() {
-  const [showTwoSessions, setShowTwoSessions] = useState(false);
+const stats = [
+  { figure: '1000+', label: 'Happy clients' },
+  { figure: '5+', label: 'Years of experience' },
+  { figure: '100%', label: 'Client satisfaction' },
+];
+
+const formatPrice = new Intl.NumberFormat('en-IN', {
+  style: 'currency', currency: 'INR', maximumFractionDigits: 0,
+}).format;
+
+const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8';
+const sectionTitle = 'text-3xl font-bold tracking-tight text-[#1e3a5f] sm:text-5xl';
+const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a36b28]';
+
+function Reveal({ children, className, delay = 0 }) {
+  const reduceMotion = useReducedMotion();
 
   return (
-    <main className="overflow-hidden bg-gradient-to-b from-white to-gray-50">
-      {/* Hero Banner */}
-      <section className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&h=600&fit=crop"
-            alt="Pricing"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a5f]/95 via-[#1e3a5f]/85 to-purple-900/80"></div>
-        </div>
-        
-        {/* Decorative elements */}
-        <div className="absolute top-1/4 right-1/4 text-[#f97316]/30 animate-pulse">
-          <svg width="60" height="60" viewBox="0 0 40 40" fill="currentColor">
-            <path d="M20 0L23 17L40 20L23 23L20 40L17 23L0 20L17 17L20 0Z" />
-          </svg>
-        </div>
-        <div className="absolute bottom-1/3 left-1/4 text-purple-400/20 animate-pulse delay-300">
-          <svg width="40" height="40" viewBox="0 0 40 40" fill="currentColor">
-            <path d="M20 0L23 17L40 20L23 23L20 40L17 23L0 20L17 17L20 0Z" />
-          </svg>
-        </div>
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 36 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : delay }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
-        <div className="relative z-10 text-center max-w-4xl px-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="mb-4 inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 text-white"
-          >
-            <Sparkles className="w-4 h-4 text-[#f97316]" />
-            <span className="text-sm font-medium">Transparent Pricing</span>
-          </motion.div>
-          
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl lg:text-7xl font-bold text-white mb-6"
-          >
-            Pricing <span className="text-[#f97316]">Plans</span>
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl text-white/90 mb-8 max-w-2xl mx-auto"
-          >
-            Invest in yourself with our professional beauty services. Quality treatments at transparent prices.
-          </motion.p>
+function BookingLink({ children, name, variant = 'inline' }) {
+  const styles = {
+    inline: 'min-h-11 text-sm font-semibold text-[#1e3a5f] hover:text-[#9a4410]',
+    solid: 'min-h-11 justify-center rounded-full bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#2d4f7a]',
+    light: 'min-h-11 justify-center rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#1e3a5f] hover:bg-[#fef5ed]',
+  };
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-6 py-3"
-          >
-            <span className="text-white/80 font-medium">Home</span>
-            <span className="mx-3 text-white/60">›</span>
-            <span className="text-white font-medium">Pricing</span>
-          </motion.div>
-        </div>
-      </section>
+  return (
+    <Link
+      to={createPageUrl('Appointment')}
+      aria-label={name ? children + ' for ' + name : undefined}
+      className={`group inline-flex w-fit items-center gap-2 transition-colors ${focusRing} ${styles[variant]}`}
+    >
+      {children}
+      <ArrowUpRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+    </Link>
+  );
+}
 
-      {/* Why Choose Us */}
-      <section className="py-12 bg-white relative -mt-16 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-6">
-            {whyChooseUs.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="bg-gradient-to-br from-white to-gray-50 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
-              >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#f97316] to-[#d4a547] flex items-center justify-center mb-4">
-                  <item.icon className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-600">{item.desc}</p>
-              </motion.div>
-            ))}
+function SessionPrices({ label, prices }) {
+  return (
+    <div className="min-w-0 rounded-xl bg-[#fef5ed] p-3 sm:p-4 md:rounded-none md:bg-transparent md:p-0">
+      <p className="mb-2 text-xs font-bold text-[#1e3a5f] md:sr-only">{label}</p>
+      <dl className="space-y-1.5">
+        {Object.entries(prices).map(([tier, price]) => (
+          <div key={tier} className="flex flex-wrap items-baseline gap-x-2">
+            <dt className={`text-xs font-bold uppercase tracking-wide ${tier === 'lux' ? 'text-[#934713]' : 'text-[#71551f]'}`}>
+              {tier}
+            </dt>
+            <dd className="text-base font-semibold tabular-nums text-[#1e3a5f] sm:text-lg">{formatPrice(price)}</dd>
           </div>
-        </div>
-      </section>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
-      {/* PMU Pricing */}
-      <section className="py-20 bg-gradient-to-b from-white to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true }} 
-            className="text-center mb-12"
-          >
-            <div className="inline-flex items-center gap-2 bg-[#fef5ed] rounded-full px-4 py-2 mb-4">
-              <Star className="w-4 h-4 text-[#d4a547]" />
-              <span className="text-sm font-medium text-[#d4a547]">Premium Services</span>
-            </div>
-            <h2 className="text-4xl lg:text-6xl font-bold text-[#1e3a5f] mb-4">
-              Semi Permanent <span className="text-[#f97316]">Makeup</span>
-            </h2>
-            <p className="text-xl text-gray-600 italic max-w-3xl mx-auto">
-              "Brows are sisters, not twins, we make them very close siblings!"
+function ServiceRow({ service, index }) {
+  const Icon = service.icon;
+
+  return (
+    <Reveal delay={(index % 3) * 0.065}>
+      <article className="grid gap-3 rounded-2xl border border-[#ead9c8] bg-white p-4 transition-colors hover:bg-[#fffbf7] sm:p-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.5fr)_6rem] md:items-center md:gap-5">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fef5ed] text-[#a05a17]">
+            <Icon size={19} aria-hidden="true" />
+          </div>
+          <div>
+            <h3 className="text-base font-bold text-[#1e3a5f] sm:text-lg">{service.name}</h3>
+            <p className="mt-0.5 text-sm text-gray-600">{service.description}</p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-gray-600">
+              <Clock size={14} className="text-[#a36b28]" aria-hidden="true" />
+              Lasts {service.lasts}
             </p>
-          </motion.div>
-
-          {/* Session Toggle */}
-          <div className="flex justify-center mb-12">
-            <div className="bg-white rounded-2xl p-2 flex shadow-lg border border-gray-200">
-              <button
-                onClick={() => setShowTwoSessions(false)}
-                className={`px-8 py-3 rounded-xl font-semibold transition-all ${
-                  !showTwoSessions 
-                    ? 'bg-gradient-to-r from-[#1e3a5f] to-[#2d4f7a] text-white shadow-lg' 
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                1 Session
-              </button>
-              <button
-                onClick={() => setShowTwoSessions(true)}
-                className={`px-8 py-3 rounded-xl font-semibold transition-all relative ${
-                  showTwoSessions 
-                    ? 'bg-gradient-to-r from-[#1e3a5f] to-[#2d4f7a] text-white shadow-lg' 
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                2 Sessions
-                <span className="absolute -top-2 -right-2 bg-[#f97316] text-white text-xs px-2 py-0.5 rounded-full">
-                  Best Value
-                </span>
-              </button>
-            </div>
           </div>
+        </div>
 
-          {/* PMU Cards Grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-            {pmuServices.map((service, index) => {
-              const pricing = showTwoSessions ? service.twoSessions : service.oneSession;
-              return (
-                <motion.div
-                  key={service.name}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-100 group"
-                >
-                  <div className="bg-gradient-to-br from-[#fef5ed] to-white p-6 border-b border-gray-100">
-                    <div className="text-4xl mb-3">{service.icon}</div>
-                    <h3 className="text-xl font-bold text-[#1e3a5f] mb-2">{service.name}</h3>
-                    <p className="text-sm text-gray-600 mb-3">{service.description}</p>
-                    <div className="flex items-center gap-2 text-sm text-gray-500">
-                      <Clock className="w-4 h-4 text-[#d4a547]" />
-                      <span>Lasts {service.lasts}</span>
-                    </div>
-                  </div>
-
-                  <div className="p-6">
-                    <div className="grid grid-cols-2 gap-4">
-                      {/* PRO Tier */}
-                      <div className="text-center">
-                        <div className="text-xs font-semibold text-[#d4a547] mb-2 uppercase tracking-wide">
-                          PRO
-                        </div>
-                        <div className="text-2xl font-bold text-[#1e3a5f]">
-                          {pricing?.pro ? (
-                            <>
-                              <span className="text-lg">₹</span>
-                              {pricing.pro.toLocaleString()}
-                            </>
-                          ) : pricing?.custom ? (
-                            <span className="text-sm text-gray-600">On Request</span>
-                          ) : (
-                            <span className="text-sm text-gray-400">-</span>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* LUX Tier */}
-                      <div className="text-center border-l border-gray-200">
-                        <div className="text-xs font-semibold text-[#f97316] mb-2 uppercase tracking-wide flex items-center justify-center gap-1">
-                          <Sparkles className="w-3 h-3" />
-                          LUX
-                        </div>
-                        <div className="text-2xl font-bold text-[#1e3a5f]">
-                          {pricing?.lux ? (
-                            <>
-                              <span className="text-lg">₹</span>
-                              {pricing.lux.toLocaleString()}
-                            </>
-                          ) : pricing?.custom ? (
-                            <span className="text-sm text-gray-600">On Request</span>
-                          ) : (
-                            <span className="text-sm text-gray-400">-</span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <Link to={createPageUrl('Appointment')} className="mt-6 block">
-                      <Button className="w-full bg-gradient-to-r from-[#1e3a5f] to-[#2d4f7a] hover:from-[#2d4f7a] hover:to-[#1e3a5f] text-white group-hover:shadow-lg transition-all">
-                        Book Now
-                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Tier Explanations */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 gap-6"
-          >
-            <div className="bg-gradient-to-br from-white to-[#fef5ed] p-8 rounded-2xl shadow-lg border border-gray-200">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#d4a547] flex items-center justify-center">
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-[#1e3a5f]">PRO Tier</h3>
-              </div>
-              <p className="text-gray-700 leading-relaxed">
-                Performed by certified artists trained in-house. Ideal for standard procedures with professional results that exceed expectations.
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#1e3a5f] to-[#2d4f7a] p-8 rounded-2xl shadow-lg text-white">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold">LUX Tier</h3>
-              </div>
-              <p className="text-white/90 leading-relaxed">
-                Performed by our founder/senior expert. Best for complex cases or premium, customized results with personalized attention.
-              </p>
-            </div>
-          </motion.div>
-
-          <p className="mt-6 text-gray-500 text-sm text-center">
-            *All prices are inclusive of taxes. Touch-up sessions included in package pricing.
+        {service.onRequest ? (
+          <p className="rounded-xl bg-[#fef5ed] p-3 text-sm font-semibold text-[#1e3a5f] md:bg-transparent md:p-0">
+            Price on request
           </p>
+        ) : (
+          <div className="grid grid-cols-2 gap-2 md:gap-5">
+            <SessionPrices label="1 Session" prices={service.oneSession} />
+            <SessionPrices label="2 Sessions" prices={service.twoSessions} />
+          </div>
+        )}
+
+        <BookingLink name={service.name}>{service.onRequest ? 'Enquire' : 'Book now'}</BookingLink>
+      </article>
+    </Reveal>
+  );
+}
+
+function PackageCard({ pkg, index }) {
+  const Icon = pkg.icon;
+  return (
+    <Reveal className="h-full" delay={(index % 4) * 0.08}>
+      <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#ead9c8] bg-white shadow-sm motion-safe:transition-transform motion-safe:hover:-translate-y-1">
+        <div className="border-b border-[#ead9c8] bg-[#fef5ed] p-5">
+          <Icon size={24} className="mb-3 text-[#a05a17]" aria-hidden="true" />
+          <h3 className="text-xl font-bold text-[#1e3a5f]">{pkg.name}</h3>
+          <p className="mt-1.5 text-sm text-gray-600">{pkg.description}</p>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+            <span className="text-2xl font-bold tabular-nums text-[#1e3a5f]">{formatPrice(pkg.price)}</span>
+            <del className="text-sm text-gray-600">{formatPrice(pkg.originalPrice)}</del>
+          </div>
+          <p className="mt-1 text-xs font-semibold text-[#934713]">Save {formatPrice(pkg.originalPrice - pkg.price)}</p>
+        </div>
+
+        <div className="flex flex-1 flex-col p-5">
+          <ul className="mb-5 space-y-2.5 text-sm text-gray-700">
+            {pkg.features.map(feature => (
+              <li key={feature} className="flex items-start gap-2">
+                <Check size={16} className="mt-0.5 shrink-0 text-[#a36b28]" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto">
+            <BookingLink name={pkg.name} variant="solid">Book package</BookingLink>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+export default function Pricing() {
+  return (
+    <main className="bg-white text-[#1e3a5f]">
+      <section className="relative isolate overflow-hidden bg-[#1e3a5f] text-white" aria-labelledby="pricing-title">
+        <img
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1920&h=600&fit=crop"
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 -z-10 bg-[#1e3a5f]/85" aria-hidden="true" />
+        <div className={`${wrap} py-14 sm:py-20 lg:py-24`}>
+          <Reveal className="max-w-2xl">
+            <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-[#f1cd82]">
+              <Sparkles size={17} className="text-[#f97316]" aria-hidden="true" />
+              Brow Crush Studio
+            </p>
+            <h1 id="pricing-title" className="text-4xl font-bold leading-tight tracking-tight sm:text-6xl">Treatment pricing</h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
+              Compare one- and two-session prices for semi-permanent makeup, or explore our signature packages.
+            </p>
+            <nav aria-label="Pricing sections" className="mt-6 flex flex-wrap gap-3">
+              <a href="#pmu-pricing" className={`inline-flex min-h-11 items-center gap-2 rounded-full bg-[#d4a547] px-5 py-2 text-sm font-bold text-[#1e3a5f] hover:bg-[#f1cd82] ${focusRing}`}>
+                Compare PMU prices <ArrowDown size={15} aria-hidden="true" />
+              </a>
+              <a href="#signature-packages" className={`inline-flex min-h-11 items-center gap-2 rounded-full border border-white/60 px-5 py-2 text-sm font-semibold text-white hover:bg-white/15 ${focusRing}`}>
+                View packages <ArrowDown size={15} aria-hidden="true" />
+              </a>
+            </nav>
+          </Reveal>
         </div>
       </section>
 
-      {/* Signature Packages */}
-      <section className="py-4 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#f97316]/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+      <section id="pmu-pricing" className="scroll-mt-24 py-12 sm:py-16" aria-labelledby="pmu-title">
+        <div className={wrap}>
+          <Reveal className="mb-6">
+            <h2 id="pmu-title" className={sectionTitle}>Semi-permanent makeup</h2>
+            <p className="mt-2 text-sm text-gray-600 sm:text-base">All PMU prices are inclusive of taxes.</p>
+          </Reveal>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            whileInView={{ opacity: 1, y: 0 }} 
-            viewport={{ once: true }} 
-            className="text-center mb-16"
-          >
-            <div className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 mb-4 shadow-md">
-              <Gift className="w-4 h-4 text-[#f97316]" />
-              <span className="text-sm font-medium text-[#1e3a5f]">Bundle & Save</span>
+          <Reveal className="mb-3 hidden rounded-xl bg-[#1e3a5f] px-5 py-3 text-sm font-semibold text-white md:grid md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.5fr)_6rem] md:gap-5">
+            <span>Service</span>
+            <div className="grid grid-cols-2 gap-5">
+              <span>1 Session</span>
+              <span>2 Sessions</span>
             </div>
-            <h2 className="text-4xl lg:text-6xl font-bold text-[#1e3a5f] mb-4">
-              Signature <span className="text-[#f97316]">Packages</span>
-            </h2>
-            <p className="text-xl text-gray-600 italic max-w-3xl mx-auto">
-              "Beauty Bundles Save More than Money"
-            </p>
-          </motion.div>
+            <span className="min-w-[6rem]">Booking</span>
+          </Reveal>
+          <div className="space-y-3">
+            {pmuServices.map((service, index) => <ServiceRow key={service.name} service={service} index={index} />)}
+          </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {packages.map((pkg, index) => (
-              <motion.div
-                key={pkg.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className={`relative rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-300 ${
-                  pkg.popular ? 'transform lg:scale-105 z-10' : ''
-                }`}
-              >
-                {pkg.popular && (
-                  <div className="absolute top-0 right-0 bg-gradient-to-r from-[#f97316] to-[#d4a547] text-white px-6 py-2 text-sm font-bold flex items-center gap-1 rounded-bl-2xl">
-                    <Star className="w-4 h-4 fill-current" />
-                    Most Popular
-                  </div>
-                )}
+          <Reveal className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="flex items-start gap-3 rounded-2xl bg-[#fef5ed] p-5">
+              <Award size={22} className="shrink-0 text-[#a36b28]" aria-hidden="true" />
+              <div>
+                <h3 className="font-bold">PRO</h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-700">Performed by certified artists trained in-house. Ideal for standard procedures.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3 rounded-2xl bg-[#1e3a5f] p-5 text-white">
+              <Crown size={22} className="shrink-0 text-[#f1cd82]" aria-hidden="true" />
+              <div>
+                <h3 className="font-bold">LUX</h3>
+                <p className="mt-1 text-sm leading-relaxed text-white/90">Performed by our founder or senior expert. Suited to complex cases and customised results.</p>
+              </div>
+            </div>
+<div className="flex items-start gap-3 rounded-2xl bg-[#fef5ed] p-5">
+              <Feather size={22} className="shrink-0 text-[#a36b28]" aria-hidden="true" />
+              <div>
+                <h3 className="font-bold">Price on Request</h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-700">Custom pricing available for unique or extensive treatments.</p>
+              </div>
+            </div>
 
-                <div className={`bg-gradient-to-br ${pkg.color} p-8 text-white`}>
-                  <div className="text-5xl mb-4">{pkg.icon}</div>
-                  <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
-                  <p className="text-white/90 text-sm mb-6">{pkg.description}</p>
-                  
-                  <div className="mb-2">
-                    <div className="text-sm text-white/70 line-through mb-1">
-                      ₹{pkg.originalPrice.toLocaleString()}
-                    </div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-bold">₹{pkg.price.toLocaleString()}</span>
-                    </div>
-                    <div className="mt-2 inline-block bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-xs font-semibold">
-                      Save ₹{(pkg.originalPrice - pkg.price).toLocaleString()}
-                    </div>
-                  </div>
-                </div>
+          </Reveal>
+        </div>
+      </section>
 
-                <div className="bg-white p-6">
-                  <ul className="space-y-3 mb-6">
-                    {pkg.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-start gap-3">
-                        <div className="w-5 h-5 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Check className="w-3 h-3 text-green-600" />
-                        </div>
-                        <span className="text-sm text-gray-700">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+      <section id="signature-packages" className="scroll-mt-24 bg-[#fef5ed] py-12 sm:py-16" aria-labelledby="packages-title">
+        <div className={wrap}>
+          <Reveal className="mb-6">
+            <h2 id="packages-title" className={sectionTitle}>Signature packages</h2>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {packages.map((pkg, index) => <PackageCard key={pkg.name} pkg={pkg} index={index} />)}
+          </div>
+          <Reveal className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#1e3a5f] p-6 text-white sm:p-8">
+            <div>
+              <h3 className="text-xl font-bold sm:text-2xl">Create your custom package</h3>
+              <p className="mt-1 text-sm text-white/90">Ask us about combining the treatments you want.</p>
+            </div>
+            <BookingLink variant="light">Customise your package</BookingLink>
+          </Reveal>
+        </div>
+      </section>
 
-                  <Link to={createPageUrl('Appointment')}>
-                    <Button 
-                      className={`w-full font-semibold ${
-                        pkg.popular
-                          ? 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700'
-                          : 'bg-gradient-to-r from-[#1e3a5f] to-[#2d4f7a] hover:from-[#2d4f7a] hover:to-[#1e3a5f]'
-                      } text-white shadow-lg hover:shadow-xl transition-all`}
-                    >
-                      Book This Package
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </Link>
-                </div>
-              </motion.div>
+      <section className="py-12 sm:py-16" aria-labelledby="pricing-benefits">
+        <div className={wrap}>
+          <Reveal>
+            <h2 id="pricing-benefits" className={sectionTitle}>Why choose Brow Crush?</h2>
+          </Reveal>
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, description }, index) => (
+              <Reveal key={title} delay={index * 0.07} className="rounded-2xl border border-[#ead9c8] p-4 sm:p-5">
+                <Icon size={22} className="mb-3 text-[#a05a17]" aria-hidden="true" />
+                <h3 className="font-bold">{title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-600">{description}</p>
+              </Reveal>
             ))}
           </div>
-
-          {/* Custom Package CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1e3a5f] via-purple-900 to-[#1e3a5f] p-12 text-center shadow-2xl"
-          >
-            <div className="absolute top-0 left-0 w-full h-full opacity-10">
-              <div className="absolute top-10 left-10 w-20 h-20 bg-white rounded-full animate-pulse"></div>
-              <div className="absolute bottom-10 right-10 w-32 h-32 bg-white rounded-full animate-pulse delay-700"></div>
-              <div className="absolute top-1/2 left-1/3 w-16 h-16 bg-white rounded-full animate-pulse delay-300"></div>
-            </div>
-            
-            <div className="relative z-10">
-              <Gift className="w-16 h-16 text-[#f97316] mx-auto mb-6" />
-              <h3 className="text-3xl font-bold text-white mb-4">
-                Create Your Custom Package
-              </h3>
-              <p className="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-                Didn't find your favorite combo here? No worries! We can create a{' '}
-                <span className="text-[#f97316] font-semibold">customized package</span> just for you – 
-                bright, tailored, and perfect for your beauty needs!
-              </p>
-              <Link to={createPageUrl('Appointment')}>
-                <Button className="bg-white text-[#1e3a5f] hover:bg-gray-100 font-semibold px-8 py-6 text-lg shadow-xl hover:shadow-2xl transition-all">
-                  Customize Your Package
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Trust Section */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="p-6"
-            >
-              <div className="text-5xl font-bold text-[#f97316] mb-2">1000+</div>
-              <div className="text-gray-600 font-medium">Happy Clients</div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="p-6"
-            >
-              <div className="text-5xl font-bold text-[#f97316] mb-2">5+</div>
-              <div className="text-gray-600 font-medium">Years Experience</div>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="p-6"
-            >
-              <div className="text-5xl font-bold text-[#f97316] mb-2">100%</div>
-              <div className="text-gray-600 font-medium">Client Satisfaction</div>
-            </motion.div>
-          </div>
+          <Reveal className="mt-7 grid grid-cols-3 gap-2 border-y border-[#ead9c8] py-5 text-center sm:gap-5">
+            {stats.map(({ figure, label }) => (
+              <div key={label}>
+                <p className="text-2xl font-bold tabular-nums text-[#934713] sm:text-4xl">{figure}</p>
+                <p className="mt-1 text-xs text-gray-600 sm:text-sm">{label}</p>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
