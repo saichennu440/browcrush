@@ -12,13 +12,13 @@ const teamMembers = [
   {
     name: 'Rani Bhumanarar',
     role: 'PMU Artist & Skin Expert',
-    image: '/about_page/team2.png',
+    image: '/about_page/team3.png',
     bio: 'Skilled PMU artist and skin expert, Rani brings a wealth of experience and a gentle touch to every client. Her passion for enhancing natural beauty is evident in her meticulous work and personalized approach.',
   },
   {
     name: 'Lakshmi Tiruwa',
     role: 'PMU Artist & Studio Manager',
-    image: '/about_page/team3.png',
+    image: '/about_page/team2.png',
     bio: 'Lakshmi is a talented PMU artist and the studio manager at Brow Crush. She ensures every client receives top-notch service and care, while also bringing her artistic flair to each treatment.',
   },
 ];

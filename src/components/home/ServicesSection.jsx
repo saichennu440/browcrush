@@ -65,12 +65,12 @@ const team = [
   {
     name: 'Rani Bhumanarar',
     designation: 'PMU Artist & Skin Expert',
-    image: '/about_page/team2.png',
+    image: '/about_page/team3.png',
   },
   {
     name: 'Lakshmi Tiruwa',
     designation: 'PMU Artist & Studio Manager',
-    image: '/about_page/team3.png',
+    image: '/about_page/team2.png',
   },
 ];
 

@@ -168,7 +168,7 @@ export default function About() {
             >
               <div className="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-[#d4a547]">
                 <img 
-                  src="/about_page/team2.png" 
+                  src="/about_page/team3.png" 
                   alt="Rani Bhumanarar"
                   className="w-full h-full object-cover"
                 />
@@ -190,7 +190,7 @@ export default function About() {
             >
               <div className="w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden border-4 border-[#d4a547] bg-[#3a3a3a] flex items-center justify-center">
 <img 
-                  src="/about_page/team3.png" 
+                  src="/about_page/team2.png" 
                   alt="Lakshmi Tiruwa"
                   className="w-full h-full object-cover"
                 />              </div>
